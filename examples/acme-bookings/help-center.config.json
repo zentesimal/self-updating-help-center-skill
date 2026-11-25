@@ -1,0 +1,17 @@
+{
+  "$comment": "Example project: every name, ticket and number here is invented. Try it: cd examples/acme-bookings, then ask your agent to plan the help center.",
+  "product": { "name": "Acme Bookings", "appUrl": "mock-app/index.html" },
+  "identity": {
+    "company": "Acme Bookings (fictional)",
+    "audience": "salon and clinic owners who take bookings, not technical"
+  },
+  "paths": { "code": ["mock-app"], "docs": [] },
+  "seo": { "titleSuffix": "" },
+  "screenshots": { "redact": [{ "selector": ".account", "text": "Demo Salon" }] },
+  "publish": { "target": "site" },
+  "site": {
+    "title": "Acme Bookings Help",
+    "colors": { "accent": "#0f8b6f" },
+    "dark": { "accent": "#4fd1b0" }
+  }
+}

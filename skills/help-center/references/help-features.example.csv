@@ -1,0 +1,5 @@
+id,feature,area,use_cases,files,docs,covered_by,notes
+f-001,Reschedule a booking,Bookings,Move a booking to another time; Let the client know about the new time,src/bookings/RescheduleDialog.tsx,docs/bookings.md,reschedule-a-booking,
+f-002,Reminder timing,Reminders,Send the reminder earlier or later; Turn reminders off for one service,src/settings/reminders/Timing.tsx,docs/reminders.md,change-when-reminders-are-sent,
+f-003,Working hours,Team,Set the days and hours each staff member works; Block a day off,acme/app:src/staff/WorkingHours.tsx,,,"in the app repo (config ""repos"")"
+f-004,Export bookings,Reports,Download bookings as CSV for the accountant,src/reports/Export.tsx,,,new in the last release

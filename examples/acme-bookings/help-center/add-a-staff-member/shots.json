@@ -1,0 +1,11 @@
+{
+  "shots": [
+    {
+      "id": "staff",
+      "url": "mock-app/index.html#staff",
+      "wait": "text=Add staff member",
+      "highlight": "text=Add staff member",
+      "crop": "main"
+    }
+  ]
+}

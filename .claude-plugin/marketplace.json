@@ -1,0 +1,15 @@
+{
+  "name": "self-updating-help-center",
+  "description": "Claude Code skills that plan, write and maintain a help center.",
+  "owner": {
+    "name": "Zentesimal",
+    "url": "https://zentesimal.com"
+  },
+  "plugins": [
+    {
+      "name": "self-updating-help-center",
+      "source": "./",
+      "description": "Plan a help center from support tickets, write articles with real redacted screenshots, check them for SEO and AI answers, publish to Sanity or a static site, and find the articles each release makes stale."
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+id,created_at,subject,description,requester_email,tags
+1010,2026-08-15T10:32:00Z,Reschedule appointment,"Hello,
+A client asked to move her booking from Tuesday to Thursday. Do I have to cancel and book again? My account email is chloe.martin@example.com.
+Cheers,
+Chloe",chloe.martin@example.com,reschedule
+1004,2026-09-04T10:47:00Z,change booking time,"Hi Acme team,
+How do I move a client's appointment to another time? I can't find a reschedule button. My account email is maya.chen@example.com.
+Cheers,
+Maya",maya.chen@example.com,reschedule
+1006,2026-09-03T10:46:00Z,Change booking time,"Hello,
+How do I move a client's appointment to another time? I can't find a reschedule button. You can call me on +1 555 0169 8424.
+Regards,
+Omar Haddad",omar.haddad@example.com,reschedule
+1022,2026-10-21T10:24:00Z,add a new staff member,"Hi Acme team,
+We hired a new stylist. How do I add her so clients can book with her? You can call me on +1 555 0176 7008.
+Regards,
+Sara Nilsen",sara.nilsen@example.com,staff
+1014,2026-11-18T10:33:00Z,sms reminders not sent,"Hello,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive. You can call me on +1 555 0185 3987.
+Regards,
+Ben Carter",ben.carter@example.com,reminders
+1025,2026-11-20T10:49:00Z,staff calendar,"Hello,
+How do I give a staff member access only to their own calendar? You can call me on +1 555 0123 4716.
+Thanks,
+Tom",tom.ellis@example.com,staff
+1038,2026-09-09T10:18:00Z,refund a deposit,"Hi there,
+A client cancelled on time and wants the deposit back. How do I refund it? My account email is sara.nilsen@example.com.
+Cheers,
+Sara",sara.nilsen@example.com,payments
+1019,2026-11-16T10:40:00Z,Add a new staff member,"Hello,
+We hired a new stylist. How do I add her so clients can book with her? Booking ref 48213218.
+Thanks,
+Sara",sara.nilsen@example.com,staff
+1039,2026-09-23T10:37:00Z,refund a deposit,"Hello,
+A client cancelled on time and wants the deposit back. How do I refund it? You can call me on +1 555 0122 7525.
+Thanks,
+Tom",tom.ellis@example.com,payments
+1015,2026-11-18T10:59:00Z,sms reminders not sent,"Hi there,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive.
+Cheers,
+Omar",omar.haddad@example.com,reminders
+1043,2026-10-03T10:27:00Z,Export bookings,"Hi Acme team,
+I need all of last month's bookings in a spreadsheet for my accountant. Booking ref 48213627.
+Cheers,
+Chloe",chloe.martin@example.com,export
+1035,2026-10-15T10:42:00Z,opening hours for holidays,"Hi Acme team,
+How do I close the booking page for the 24th and 25th of December? You can call me on +1 555 0167 1456.
+Regards,
+Lena Vogel",lena.vogel@example.com,hours
+1018,2026-09-20T10:34:00Z,Reminders,"Hello,
+Where do I set when the reminder goes out? We want 2 hours before, not 24.
+Cheers,
+Maya",maya.chen@example.com,reminders
+1017,2026-08-01T10:46:00Z,Reminders,"Hi Acme team,
+Where do I set when the reminder goes out? We want 2 hours before, not 24.
+Regards,
+Tom Ellis",tom.ellis@example.com,reminders
+1027,2026-11-13T10:57:00Z,Google Calendar sync,"Hi there,
+I connected Google Calendar but bookings don't show up there. Booking ref 48213188.
+Regards,
+Ben Carter",ben.carter@example.com,calendar
+1009,2026-08-02T10:56:00Z,reschedule appointment,"Hi Acme team,
+A client asked to move her booking from Tuesday to Thursday. Do I have to cancel and book again? Booking ref 48213376.
+Thanks,
+Raj",raj.mehta@example.com,reschedule
+1047,2026-10-12T10:11:00Z,booking page colours,"Hello,
+Can I change the colours of the booking page to match our logo? You can call me on +1 555 0177 4372.
+Regards,
+Sara Nilsen",sara.nilsen@example.com,branding
+1046,2026-09-10T10:50:00Z,Booking page colours,"Hi Acme team,
+Can I change the colours of the booking page to match our logo? You can call me on +1 555 0140 2793.
+Regards,
+Lena Vogel",lena.vogel@example.com,branding
+1034,2026-09-09T10:12:00Z,opening hours for holidays,"Hi Acme team,
+How do I close the booking page for the 24th and 25th of December? You can call me on +1 555 0177 8905.
+Cheers,
+Lena",lena.vogel@example.com,hours
+1045,2026-11-09T10:49:00Z,Export bookings,"Hi Acme team,
+I need all of last month's bookings in a spreadsheet for my accountant. My account email is tom.ellis@example.com.
+Regards,
+Tom Ellis",tom.ellis@example.com,export
+1012,2026-11-18T10:45:00Z,SMS reminders not sent,"Hello,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive. You can call me on +1 555 0131 8359.
+Cheers,
+Luis",luis.ortega@example.com,reminders
+1042,2026-10-25T10:18:00Z,take deposits online,"Hello,
+Can clients pay a deposit when they book? We use Stripe. You can call me on +1 555 0120 5351.
+Thanks,
+Luis",luis.ortega@example.com,payments
+1005,2026-09-16T10:53:00Z,change booking time,"Hi there,
+How do I move a client's appointment to another time? I can't find a reschedule button.
+Cheers,
+Tom",tom.ellis@example.com,reschedule
+1021,2026-10-21T10:15:00Z,add a new staff member,"Hello,
+We hired a new stylist. How do I add her so clients can book with her?
+Thanks,
+Anna",anna.berg@example.com,staff
+1024,2026-10-12T10:15:00Z,Staff calendar,"Hi there,
+How do I give a staff member access only to their own calendar? Booking ref 48213452.
+Cheers,
+Ben",ben.carter@example.com,staff
+1040,2026-08-11T10:45:00Z,Take deposits online,"Hello,
+Can clients pay a deposit when they book? We use Stripe. My account email is omar.haddad@example.com.
+Regards,
+Omar Haddad",omar.haddad@example.com,payments
+1030,2026-09-10T10:42:00Z,Google Calendar sync,"Hi Acme team,
+I connected Google Calendar but bookings don't show up there. My account email is lena.vogel@example.com.
+Thanks,
+Lena",lena.vogel@example.com,calendar
+1011,2026-11-13T10:41:00Z,SMS reminders not sent,"Hi Acme team,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive. You can call me on +1 555 0173 1965.
+Regards,
+Luis Ortega",luis.ortega@example.com,reminders
+1008,2026-10-23T10:32:00Z,Reschedule appointment,"Hi there,
+A client asked to move her booking from Tuesday to Thursday. Do I have to cancel and book again? My account email is julia.rossi@example.com.
+Cheers,
+Julia",julia.rossi@example.com,reschedule
+1037,2026-09-14T10:14:00Z,Refund a deposit,"Hello,
+A client cancelled on time and wants the deposit back. How do I refund it?
+Regards,
+Maya Chen",maya.chen@example.com,payments
+1023,2026-10-24T10:11:00Z,add a new staff member,"Hi there,
+We hired a new stylist. How do I add her so clients can book with her? Booking ref 48213304.
+Thanks,
+Tom",tom.ellis@example.com,staff
+1020,2026-11-17T10:54:00Z,Add a new staff member,"Hi Acme team,
+We hired a new stylist. How do I add her so clients can book with her? My account email is sara.nilsen@example.com.
+Cheers,
+Sara",sara.nilsen@example.com,staff
+1041,2026-08-04T10:24:00Z,take deposits online,"Hello,
+Can clients pay a deposit when they book? We use Stripe. My account email is ben.carter@example.com.
+Regards,
+Ben Carter",ben.carter@example.com,payments
+1026,2026-11-16T10:55:00Z,staff calendar,"Hi there,
+How do I give a staff member access only to their own calendar?
+Thanks,
+Ben",ben.carter@example.com,staff
+1032,2026-08-28T10:38:00Z,Opening hours for holidays,"Hello,
+How do I close the booking page for the 24th and 25th of December? You can call me on +1 555 0184 9466.
+Cheers,
+Chloe",chloe.martin@example.com,hours
+1028,2026-09-20T10:48:00Z,google calendar sync,"Hi Acme team,
+I connected Google Calendar but bookings don't show up there. Booking ref 48213254.
+Thanks,
+Luis",luis.ortega@example.com,calendar
+1007,2026-11-06T10:58:00Z,Change booking time,"Hello,
+How do I move a client's appointment to another time? I can't find a reschedule button.
+Cheers,
+Ben",ben.carter@example.com,reschedule
+1029,2026-08-26T10:56:00Z,google calendar sync,"Hi there,
+I connected Google Calendar but bookings don't show up there.
+Cheers,
+Chloe",chloe.martin@example.com,calendar
+1016,2026-11-11T10:35:00Z,SMS reminders not sent,"Hello,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive.
+Regards,
+Chloe Martin",chloe.martin@example.com,reminders
+1031,2026-08-24T10:32:00Z,google calendar sync,"Hi there,
+I connected Google Calendar but bookings don't show up there. You can call me on +1 555 0151 5249.
+Regards,
+Raj Mehta",raj.mehta@example.com,calendar
+1044,2026-08-26T10:26:00Z,Export bookings,"Hello,
+I need all of last month's bookings in a spreadsheet for my accountant.
+Thanks,
+Anna",anna.berg@example.com,export
+1013,2026-09-08T10:52:00Z,SMS reminders not sent,"Hi Acme team,
+Our clients stopped getting the SMS reminder the day before. Email reminders still arrive. You can call me on +1 555 0155 7233.
+Thanks,
+Julia",julia.rossi@example.com,reminders
+1036,2026-09-27T10:38:00Z,Refund a deposit,"Hi there,
+A client cancelled on time and wants the deposit back. How do I refund it? My account email is ben.carter@example.com.
+Cheers,
+Ben",ben.carter@example.com,payments
+1033,2026-08-18T10:13:00Z,Opening hours for holidays,"Hi Acme team,
+How do I close the booking page for the 24th and 25th of December? Booking ref 48213244.
+Thanks,
+Maya",maya.chen@example.com,hours
+1002,2026-09-03T10:45:00Z,Change booking time,"Hi Acme team,
+How do I move a client's appointment to another time? I can't find a reschedule button.
+Regards,
+Lena Vogel",lena.vogel@example.com,reschedule
+1001,2026-10-19T10:13:00Z,Change booking time,"Hi there,
+How do I move a client's appointment to another time? I can't find a reschedule button.
+Thanks,
+Omar",omar.haddad@example.com,reschedule
+1003,2026-11-02T10:24:00Z,Change booking time,"Hi there,
+How do I move a client's appointment to another time? I can't find a reschedule button.
+Cheers,
+Raj",raj.mehta@example.com,reschedule

@@ -1,0 +1,17 @@
+# Tooling
+node_modules/
+.DS_Store
+
+# Your own files when you use the skills inside a clone of this repo: never committed
+.env
+.env.*
+!.env.example
+help-center.config.json
+!examples/*/help-center.config.json
+/help-plan.csv
+/help-center/
+/help-kit/
+/tickets/
+.help-center/
+help-site/
+*.local.*

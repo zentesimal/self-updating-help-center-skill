@@ -1,0 +1,12 @@
+id,status,category,category_slug,title,question,excerpt,demand,evidence,sources,slug,updated,notes
+hc-001,published,Bookings,bookings,Reschedule a booking,How do I move a booking to another time?,"Move a booking to a new date or time from Bookings, and let the app tell the client for you.",10,"10 of 47: owners look for a reschedule button, then cancel and rebook instead",mock-app/index.html,reschedule-a-booking,2026-11-25,
+hc-002,published,Reminders,reminders,Fix SMS reminders that are not sent,Why are my clients not getting SMS reminders?,,7,7 of 47: SMS reminders stopped while email reminders still arrive,mock-app/index.html,fix-sms-reminders-that-are-not-sent,2026-11-25,
+hc-003,to do,Reminders,reminders,Change when reminders are sent,How do I send the reminder 2 hours before instead of 24?,,3,3 of 47: want a shorter reminder time,mock-app/index.html,,,
+hc-004,published,Staff,staff,Add a staff member,How do I add a new staff member so clients can book with them?,,6,"6 of 47: new hire, can't find where to add them",,add-a-staff-member,2026-11-25,
+hc-005,to do,Staff,staff,Limit a staff member to their own calendar,How do I give staff access only to their own calendar?,,2,2 of 47,,,,
+hc-006,to do,Integrations,integrations,Sync bookings with Google Calendar,Why don't my bookings show up in Google Calendar?,,5,"5 of 47: connected, but bookings don't appear",,,,
+hc-007,to do,Opening hours,opening-hours,Close bookings for holidays,How do I close the booking page on specific days?,,4,4 of 47: December holidays,,,,
+hc-008,to do,Payments,payments,Refund a deposit,How do I refund a client's deposit?,,4,"4 of 47: cancelled on time, want the deposit back",,,,
+hc-009,to do,Payments,payments,Take deposits when clients book,Can clients pay a deposit when they book?,,2,2 of 47: already use Stripe,,,,
+hc-010,to do,Bookings,bookings,Export bookings to a spreadsheet,How do I export last month's bookings?,,3,3 of 47: for the accountant,,,,
+hc-011,to do,Booking page,booking-page,Match the booking page to your brand,Can I change the colours of the booking page?,,2,2 of 47,,,,

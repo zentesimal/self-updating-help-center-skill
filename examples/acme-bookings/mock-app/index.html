@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- A fake "Acme Bookings" app for the example: open it from disk to try the screenshot flow without a real product.
+     Every name, email and phone number here is invented. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Acme Bookings</title>
+    <style>
+      :root {
+        --ink: #1b1d24;
+        --muted: #6a7080;
+        --line: #e6e8ee;
+        --accent: #0f8b6f;
+        --soft: #f6f7f9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+        display: flex;
+        min-height: 100vh;
+      }
+      aside {
+        width: 230px;
+        border-right: 1px solid var(--line);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: var(--soft);
+      }
+      .account {
+        font-weight: 650;
+        padding: 6px 8px 14px;
+      }
+      aside a {
+        padding: 7px 10px;
+        border-radius: 8px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      aside a.on {
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--line);
+        font-weight: 600;
+      }
+      .me {
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 8px;
+      }
+      main {
+        flex: 1;
+        padding: 28px 32px;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 22px;
+      }
+      section {
+        display: none;
+      }
+      section.on {
+        display: block;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      button {
+        font: inherit;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 16px;
+        max-width: 640px;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+      }
+      input,
+      select {
+        font: inherit;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        width: 100%;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        width: 420px;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="account">Lumen Hair Studio</div>
+      <a href="#calendar">Calendar</a><a href="#bookings">Bookings</a><a href="#staff">Staff</a
+      ><a href="#settings">Settings</a>
+      <div class="me">Signed in as jane.cooper@example.com</div>
+    </aside>
+    <main>
+      <section id="calendar">
+        <h1>Calendar</h1>
+        <p>Today: 6 bookings.</p>
+      </section>
+      <section id="bookings">
+        <h1>Bookings</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Service</th>
+              <th>When</th>
+              <th>Phone</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rosa Lind</td>
+              <td>Cut &amp; colour</td>
+              <td>Tue 3 Dec, 10:00</td>
+              <td>+1 555 0142 7781</td>
+              <td><button data-open="move">Reschedule</button></td>
+            </tr>
+            <tr>
+              <td>Ken Ito</td>
+              <td>Beard trim</td>
+              <td>Tue 3 Dec, 11:30</td>
+              <td>+1 555 0187 2210</td>
+              <td><button data-open="move">Reschedule</button></td>
+            </tr>
+            <tr>
+              <td>Ivy Moss</td>
+              <td>Blow-dry</td>
+              <td>Wed 4 Dec, 16:00</td>
+              <td>+1 555 0119 4402</td>
+              <td><button data-open="move">Reschedule</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="staff">
+        <h1>Staff</h1>
+        <div class="card"><button class="primary">Add staff member</button></div>
+      </section>
+      <section id="settings">
+        <h1>Settings</h1>
+        <div class="card">
+          <h3 style="margin: 0">Reminders</h3>
+          <label for="when">Send the reminder</label>
+          <select id="when">
+            <option>24 hours before</option>
+            <option>2 hours before</option>
+          </select>
+          <label for="sms">SMS sender name</label><input id="sms" value="LUMEN" />
+          <div class="row"><button class="primary">Save reminders</button></div>
+        </div>
+      </section>
+      <dialog id="move">
+        <h3 style="margin-top: 0">Reschedule booking</h3>
+        <label for="day">New date</label><input id="day" type="date" value="2026-12-05" />
+        <label for="time">New time</label
+        ><select id="time">
+          <option>10:00</option>
+          <option>12:30</option>
+          <option>15:00</option>
+        </select>
+        <label
+          ><input type="checkbox" checked style="width: auto" /> Tell the client by email and
+          SMS</label
+        >
+        <div class="row">
+          <button onclick="this.closest('dialog').close()">Cancel</button
+          ><button class="primary">Move booking</button>
+        </div>
+      </dialog>
+    </main>
+    <script>
+      const show = () => {
+        const id = (location.hash || '#calendar').slice(1)
+        document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === id))
+        document
+          .querySelectorAll('aside a')
+          .forEach((a) => a.classList.toggle('on', a.hash === '#' + id))
+      }
+      addEventListener('hashchange', show)
+      show()
+      document
+        .querySelectorAll('[data-open]')
+        .forEach((b) =>
+          b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal())
+        )
+    </script>
+  </body>
+</html>

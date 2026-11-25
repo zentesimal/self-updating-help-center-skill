@@ -1,0 +1,16 @@
+{
+  "name": "self-updating-help-center",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scripts for the Self-Updating Help Center skills: plan sheet, ticket redaction, refresh, static site, Sanity, screenshots.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "marked": "18.2.0",
+    "playwright": "1.63.0",
+    "yaml": "2.9.1"
+  }
+}

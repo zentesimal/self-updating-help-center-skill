@@ -1,0 +1,11 @@
+{
+  "shots": [
+    {
+      "id": "reminder-settings",
+      "url": "mock-app/index.html#settings",
+      "wait": "text=Reminders",
+      "crop": "#settings .card",
+      "highlight": "text=Save reminders"
+    }
+  ]
+}

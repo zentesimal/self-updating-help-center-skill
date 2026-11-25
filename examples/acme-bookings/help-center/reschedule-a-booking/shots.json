@@ -1,0 +1,16 @@
+{
+  "shots": [
+    {
+      "id": "bookings-list",
+      "url": "mock-app/index.html#bookings",
+      "wait": "text=Rosa Lind",
+      "highlight": "tbody tr:first-child button"
+    },
+    {
+      "id": "reschedule-dialog",
+      "url": "mock-app/index.html#bookings",
+      "do": [{ "click": "tbody tr:first-child button" }, { "wait": "dialog[open]" }],
+      "crop": "dialog"
+    }
+  ]
+}
