@@ -10,7 +10,7 @@ description: >-
 
 # Help article: SEO / GEO check
 
-Part of the help-center flow (`help-center` skill, a sibling of this one); scripts in `../help-center/scripts/` (`<hc>/scripts/` below). Runs after **help-article-screenshots**, before publishing. The checklist: [`../help-center/references/seo-checklist.md`](../help-center/references/seo-checklist.md).
+Part of the help-center flow (`help-center` skill, a sibling of this one); scripts in `../help-center/scripts/` (`<hc>/scripts/` below). Runs after **help-article-screenshots**, before publishing. The checklist: [`../help-center/references/seo-checklist.md`](../help-center/references/seo-checklist.md). No config yet (`node <hc>/scripts/config.mjs` exits 4)? `check-article.mjs` needs setup: say so and offer the help-center skill's setup. A one-off file written without setup can only be read against the checklist by hand. Never use the bundled example instead.
 
 **`store: sanity`** (Sanity holds the articles): `node <hc>/scripts/sanity.mjs pull <slug>` before measuring, so you score what's in Sanity (`pull --all` before `--all`), and `sanity.mjs push <slug>` after applying the patches.
 

@@ -12,7 +12,7 @@ description: >-
 
 Part of the help-center flow (`help-center` skill, a sibling of this one). Its scripts are in `../help-center/scripts/` (called `<hc>/scripts/` below). After this skill: **help-article-screenshots**, then **help-article-seo**. Never publish from here.
 
-Read first: `help-kit/voice.md` (the voice wins over everything else), [`../help-center/references/article-format.md`](../help-center/references/article-format.md). No config yet (`node <hc>/scripts/config.mjs` exits 4)? Run the help-center skill's Setup first.
+Read first: `help-kit/voice.md` (the voice wins over everything else), [`../help-center/references/article-format.md`](../help-center/references/article-format.md). No config yet (`node <hc>/scripts/config.mjs` exits 4)? Stop and follow the help-center skill's §1: the user picks setup (recommended) or one article without setup, written as a single Markdown or HTML file with its warning. Never use the bundled example instead.
 
 ## Workflow
 

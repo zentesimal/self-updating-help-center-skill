@@ -51,7 +51,10 @@ const gitIn = (dir, ...a) =>
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore']
   }).trim()
-const notCloned = cfg.repos.filter((r) => !existsSync(join(r.dir, '.git')))
+// repos that can't answer: a remote one not cloned yet, or a local folder that isn't there
+const notCloned = cfg.repos.filter((r) =>
+  r.local ? !existsSync(r.dir) : !existsSync(join(r.dir, '.git'))
+)
 
 /** The newest change to a source (a project path, or owner/name:path in a cloned repo): {date, commit, subject}. */
 function lastChange(path) {
@@ -267,9 +270,15 @@ if (args.includes('--json')) {
   console.log(
     `${articles.length} article(s) checked${inGit ? '' : ' (not a git repository: using file dates)'}`
   )
-  if (notCloned.length)
+  const notFound = notCloned.filter((r) => r.local)
+  const toClone = notCloned.filter((r) => !r.local)
+  if (toClone.length)
     console.log(
-      `not cloned, so not watched: ${notCloned.map((r) => r.repo).join(', ')} (run repos.mjs sync)`
+      `not cloned, so not watched: ${toClone.map((r) => r.repo).join(', ')} (run repos.mjs sync)`
+    )
+  if (notFound.length)
+    console.log(
+      `local folder not found, so not watched: ${notFound.map((r) => `${r.repo} (${r.dir})`).join(', ')}`
     )
   const real = stale.filter((s) => s.reasons.length)
   console.log(

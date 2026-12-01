@@ -8,6 +8,8 @@
 //   repos.mjs sync       clone what's missing, update the rest (run before Plan and Refresh)
 //
 // Sources in a cloned repo are written `owner/name:path/to/file` in the plan and the front matter.
+// A local folder ({"path": "../app"}) is read where it is: never cloned, fetched or checked out (it's the user's own
+// working copy); its sources are written `local/<folder>:path/to/file`.
 // Private repos: the user's git credentials, or the GitHub CLI (`gh auth login`) when it's installed.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
@@ -56,6 +58,20 @@ const errText = (e) => {
 }
 
 function describe(r) {
+  if (r.local) {
+    if (!existsSync(r.dir)) return `local folder not found: ${r.dir}`
+    if (!existsSync(join(r.dir, '.git')))
+      return `local folder ${r.dir} (not a git repository: Refresh uses file dates)`
+    try {
+      const branch = git(r.dir, 'rev-parse', '--abbrev-ref', 'HEAD')
+      const [date, commit, subject] = git(r.dir, 'log', '-1', '--format=%cI%x09%h%x09%s').split(
+        '\t'
+      )
+      return `local folder ${r.dir}, ${branch} @ ${commit} ${date.slice(0, 10)} "${subject}"`
+    } catch {
+      return `local folder ${r.dir} (git has no commits there yet: Refresh uses file dates)`
+    }
+  }
   if (!existsSync(join(r.dir, '.git'))) return 'not cloned yet (repos.mjs sync)'
   try {
     const branch = git(r.dir, 'rev-parse', '--abbrev-ref', 'HEAD')
@@ -108,7 +124,7 @@ function update(r) {
 
 if (!cfg.repos.length) {
   console.log(
-    'no repos in the config: the product is read from paths.code and paths.docs.\nTo read another repository, add e.g. "repos": ["owner/app", {"repo": "owner/docs", "as": "docs"}] and run repos.mjs sync.'
+    'no repos in the config: the product is read from paths.code and paths.docs.\nTo read another repository, add e.g. "repos": ["owner/app", {"repo": "owner/docs", "as": "docs"}] and run repos.mjs sync, or a folder on this computer: "repos": [{"path": "../app"}].'
   )
   process.exit(0)
 }
@@ -122,6 +138,16 @@ if (cmd === 'sync') {
   if (!has('git')) die('repos', 'git is not installed (https://git-scm.com/downloads)')
   let failed = 0
   for (const r of cfg.repos) {
+    if (r.local) {
+      // the user's own checkout: report it, never change it
+      if (!existsSync(r.dir)) {
+        failed++
+        console.error(
+          `couldn't find ${r.repo}: ${r.dir} doesn't exist (check "path" in the config)`
+        )
+      } else console.log(`local   ${r.repo}: ${describe(r)} (read in place, not updated)`)
+      continue
+    }
     const fresh = !existsSync(join(r.dir, '.git'))
     try {
       if (fresh) clone(r)

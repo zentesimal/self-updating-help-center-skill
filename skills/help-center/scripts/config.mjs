@@ -10,6 +10,7 @@
 //
 // Keys come from the environment first, then <project>/.env. Nothing here prints a value.
 import { existsSync, readFileSync, statSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -19,7 +20,9 @@ export const skill = resolve(here, '..')
 export const CONFIG_FILE = 'help-center.config.json'
 
 export const DEFAULTS = {
-  product: { name: 'My Product', appUrl: null, helpUrl: null },
+  // appUrl: where screenshots are taken; helpUrl: the current help center; siteUrl: the public website, read in Plan
+  // for features and the product's own words (UI steps still come from the code, docs or the live app)
+  product: { name: 'My Product', appUrl: null, helpUrl: null, siteUrl: null },
   identity: {
     company: null,
     audience: 'people who set up and use the product',
@@ -31,7 +34,8 @@ export const DEFAULTS = {
   // (Sanity is the source of truth and drafts are written straight there; paths.articles is only a working copy)
   store: 'markdown',
   // the product's code and docs in other repositories, cloned into <work>/repos/ and read like local folders, e.g.
-  // ["acme/app", {"repo": "acme/docs", "as": "docs", "branch": "main", "paths": ["content"]}]
+  // ["acme/app", {"repo": "acme/docs", "as": "docs", "branch": "main", "paths": ["content"]}]. A folder on this
+  // computer works too, read in place and never cloned or changed: "../app" or {"path": "~/code/app", "code": ["src"]}
   repos: [],
   paths: {
     plan: './help-plan.csv',
@@ -186,7 +190,7 @@ export function loadConfig(args = process.argv.slice(2)) {
   const at = (p) => (p ? (isAbsolute(p) ? p : resolve(project, p)) : null)
   const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).map(at)
   const p = cfg.paths
-  const repos = normalizeRepos(cfg.repos, at(p.work))
+  const repos = normalizeRepos(cfg.repos, at(p.work), at)
   const inRepos = (as) => repos.flatMap((r) => r[as])
   const dirs = {
     plan: at(p.plan),
@@ -203,32 +207,57 @@ export function loadConfig(args = process.argv.slice(2)) {
 }
 
 /**
- * repos from the config → [{repo, url, branch, dir, code: [abs], docs: [abs]}], one per repository.
+ * repos from the config → [{repo, url, branch, dir, local, code: [abs], docs: [abs]}], one per repository.
  * An entry is "owner/name" (all of it is code), or {repo, branch, code: [paths], docs: [paths]}, or the short
  * {repo, as: "code" | "docs", paths}. Entries naming the same repo are merged.
+ * A folder on this computer is {path, code, docs} (or a string starting with ".", "/" or "~"): it's read where it
+ * is (`local: true`, never cloned or updated) and named `local/<folder>`, so its sources read `local/app:src/x.ts`.
  */
-export function normalizeRepos(list, work) {
+export function normalizeRepos(list, work, at = (p) => resolve(p)) {
   const byRepo = new Map()
+  const isPath = (v) => /^(\.{1,2}([/\\]|$)|[/\\]|~([/\\]|$)|[A-Za-z]:[/\\])/.test(String(v))
   for (const r of [].concat(list || [])) {
-    const o = typeof r === 'string' ? { repo: r } : { ...r }
-    if (!o.repo) throw new Error(`repos: each entry needs "repo" (owner/name or a git URL)`)
-    const short = String(o.repo)
-      .replace(/\.git$/, '')
-      .replace(/^.*[/:]([^/:]+\/[^/:]+)$/, '$1')
-    if (!/^[\w.-]+\/[\w.-]+$/.test(short))
-      throw new Error(`repos: "${o.repo}" is neither owner/name nor a git URL`)
+    const o = typeof r === 'string' ? (isPath(r) ? { path: r } : { repo: r }) : { ...r }
+    if (!o.path && o.repo && isPath(o.repo)) o.path = o.repo
+    if (!o.repo && !o.path)
+      throw new Error(
+        `repos: each entry needs "repo" (owner/name or a git URL) or "path" (a local folder)`
+      )
     if (o.as && !['code', 'docs'].includes(o.as))
-      throw new Error(`repos: "as" is "code" or "docs" (${o.repo})`)
-    const dir = join(work, 'repos', short.replace('/', '__'))
+      throw new Error(`repos: "as" is "code" or "docs" (${o.repo || o.path})`)
+    let short, dir, url
+    if (o.path) {
+      dir = at(String(o.path).replace(/^~(?=$|[/\\])/, homedir()))
+      short = `local/${basename(dir).replace(/[^\w.-]/g, '-') || 'folder'}`
+      const other = byRepo.get(short)
+      if (other && other.dir !== dir)
+        throw new Error(
+          `repos: two local folders are both named "${basename(dir)}": ${other.dir} and ${dir}`
+        )
+      url = null
+    } else {
+      short = String(o.repo)
+        .replace(/\.git$/, '')
+        .replace(/^.*[/:]([^/:]+\/[^/:]+)$/, '$1')
+      if (!/^[\w.-]+\/[\w.-]+$/.test(short))
+        throw new Error(`repos: "${o.repo}" is neither owner/name nor a git URL`)
+      if (short.startsWith('local/'))
+        throw new Error(
+          `repos: "local/" is kept for local folders; write {"path": "${o.repo}"} instead`
+        )
+      dir = join(work, 'repos', short.replace('/', '__'))
+      url = /:\/\/|^git@/.test(o.repo) ? o.repo : `https://github.com/${short}.git`
+    }
     const cur = byRepo.get(short) || {
       repo: short,
-      url: /:\/\/|^git@/.test(o.repo) ? o.repo : `https://github.com/${short}.git`,
+      url,
       branch: null,
       dir,
+      local: Boolean(o.path),
       code: [],
       docs: []
     }
-    if (o.branch) cur.branch = o.branch
+    if (o.branch && !cur.local) cur.branch = o.branch
     const roots = (v) => {
       const paths = [].concat(v || [])
       return paths.length ? paths.map((x) => join(dir, x)) : [dir]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2026-12-01)
+
+- **Setup comes first**: with no `help-center.config.json`, the skill asks whether to set up (recommended) or write just one article as a Markdown or HTML file, with a clear warning that without setup the article is a generic, unconfirmed draft. It never works on the bundled example instead.
+- **Plainer setup questions**: "Where can I learn about your product?" (this folder, a GitHub repository, a folder on this computer, its public website), "What kind of help center do you want?" (a simple website, a website that reads from Sanity, pages for my docs site), and one follow-up only for what wasn't found. The skill works out the config keys.
+- **A folder on your computer** as a product source: `"repos": [{"path": "../app"}]` is read in place (never cloned or changed), its sources are written `local/<folder>:path`, and Refresh follows its git history.
+- **The public website** as a product source: `product.siteUrl`, read when planning for features and the product's own words.
+
 ## 0.1.0 (2026-11-25)
 
 First public release.

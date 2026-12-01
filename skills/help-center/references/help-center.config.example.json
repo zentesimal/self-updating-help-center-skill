@@ -3,7 +3,8 @@
   "product": {
     "name": "Acme Bookings",
     "appUrl": "https://app.example.com",
-    "helpUrl": "https://help.example.com"
+    "helpUrl": "https://help.example.com",
+    "siteUrl": "https://www.example.com"
   },
   "identity": {
     "company": "Acme",
@@ -33,7 +34,7 @@
     "viewport": [1440, 900],
     "scale": 2
   },
-  "$repos": "the product's code and docs in other repositories, cloned into .help-center/repos/ (repos.mjs sync), e.g. [\"your-org/app\", {\"repo\": \"your-org/docs\", \"docs\": [\"content\"]}] or {\"repo\": \"your-org/app\", \"code\": [\"src\", \"locales\"], \"docs\": [\"docs\"]}. A string is a whole repo read as code; sources inside are written owner/name:path.",
+  "$repos": "the product's code and docs in other repositories, cloned into .help-center/repos/ (repos.mjs sync), e.g. [\"your-org/app\", {\"repo\": \"your-org/docs\", \"docs\": [\"content\"]}] or {\"repo\": \"your-org/app\", \"code\": [\"src\", \"locales\"], \"docs\": [\"docs\"]}. A string is a whole repo read as code; sources inside are written owner/name:path. A folder on this computer: {\"path\": \"../app\", \"code\": [\"src\"]} or \"../app\", read in place and never cloned or changed; its sources are written local/app:path.",
   "repos": [],
   "$store": "markdown: the files in paths.articles are the articles. sanity: Sanity holds them and drafts are written straight there (needs publish.sanity); the folder is only a working copy.",
   "store": "markdown",

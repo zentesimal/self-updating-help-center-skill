@@ -1,22 +1,51 @@
 # Setup (first run)
 
-Runs once, when `node <skill>/scripts/config.mjs` finds no config. Look around the project before asking anything, so the questions come pre-filled:
+Runs once, when `node <skill>/scripts/config.mjs` finds no config and the user chose to set up (see the help-center skill's §1). Look around the project before asking anything, so the questions come pre-filled:
 
 - **Product name**: `package.json` name or description, the README title, the app's `<title>`.
 - **App URL**: env files' `*_URL` values that aren't API hosts, the README, a `public/` manifest. Prefer a staging or demo URL for screenshots.
-- **Existing help center**: a `help.`, `support.` or `docs.` host in the README or the marketing site.
+- **Public website and existing help center**: the README, `package.json` `homepage`; a `help.`, `support.` or `docs.` host for the help center.
 - **Ticket exports**: CSV/JSON files in a `tickets/`, `exports/` or `support/` folder.
-- **Docs and code**: `docs/`, `doc/`, the app's source folder (`src/`, `app/`, `web/`), translation files (`locales/`, `i18n/`, `messages/`). When they aren't in this folder (a docs-only or marketing repo), look for the product's repositories: the README's links, `package.json` `repository`, `git remote -v`, sibling folders.
+- **Code and docs here**: `docs/`, `doc/`, the app's source folder (`src/`, `app/`, `web/`), translation files (`locales/`, `i18n/`, `messages/`).
+- **Code and docs elsewhere**: the GitHub repository (`git remote -v`, `package.json` `repository`, README links) and sibling folders that look like the product (`../app`, `../web`).
 - **Targets**: a Sanity project (`sanity.config.*`, `SANITY_PROJECT_ID`), a docs framework (Docusaurus, Mintlify, Astro, Next.js `content/`).
 
 ## The questions
 
-One `AskUserQuestion`, up to four questions, the recommended answer first, each with "Other" for a typed answer:
+One `AskUserQuestion`, four questions in plain words (no config names in the labels), the recommended answer first, each with "Other" for a typed answer. The descriptions say what each choice means for the user, not which key it sets.
 
-1. **Product**: "<name found> at <URL found>, code here" (recommended when the code is in this folder) · "<name> at <URL>, code in <owner/repo found>" (recommended when it isn't: becomes `repos`) · "No app to screenshot (docs only)". Other: type the repos, e.g. `acme/app, acme/docs`.
-2. **Where do the questions come from?** "A ticket or chat export" (recommended when a file was found: name it) · "My helpdesk connector" (only when one is connected) · "Only the code and docs".
-3. **Where do the articles live?** "A static help-center site" (recommended when nothing else was found: `store: markdown`, `publish.target: site`) · "Drafts straight in Sanity" (recommended when a Sanity project was found: `store: sanity`; Sanity holds every article, nothing is kept as files) · "Markdown in this repo, pushed to Sanity" (`store: markdown`, `publish.target: sanity`: the files are the source, reviewed in git) · "Markdown files for my docs site" (`store: markdown`, `publish.target: markdown`).
-4. **Who reads them?** "Admins setting the product up" · "End users of the product" · "Developers (API, integrations)" · write the audience in one line.
+1. **"Where can I learn about your product?"** (`multiSelect: true`: several can apply; the more, the better the articles)
+   - **"This folder"**: "Your app's code or docs are here." Only when code or docs were found here.
+   - **"A GitHub repository"**: "I read its code and docs (a private one works after `gh auth login`)." Name the repo found; otherwise "type owner/name in Other".
+   - **"A folder on this computer"**: "Another copy of your code, read where it is and never changed." Name the sibling folder found.
+   - **"Its public website"**: "I read your site for features and the words you use." Name the URL found.
+2. **"Where do your customers' questions come from?"**
+   - **"A file exported from my helpdesk"**: name the file found (recommended when there is one).
+   - **"My connected helpdesk"**: only when a helpdesk connector or MCP is connected.
+   - **"No questions yet"**: "I start from what the product does."
+3. **"What kind of help center do you want?"**
+   - **"A simple website"**: "Ready-made pages you upload to any host (Netlify, Vercel, GitHub Pages). No CMS, no server." Recommended when nothing else was found.
+   - **"A website that reads from Sanity"**: "Your team edits articles in Sanity Studio and your site shows them. I save every article there as a draft." Recommended when a Sanity project was found.
+   - **"Pages for my docs site"**: "Markdown files your Docusaurus, Mintlify, Astro or Next.js site already builds." Recommended when a docs framework was found.
+4. **"Who reads it?"** "People setting the product up (admins)" · "People using it every day" · "Developers (API, integrations)" · Other: describe them in one line.
+
+Then **one follow-up**, only for what the answers need and the look-around didn't find: the repository (`owner/name`), the folder's path, the website URL, the Sanity project ID, and the app URL for screenshots (a staging or demo one; "none" means no screenshots). Never ask for what was found.
+
+### From answers to config
+
+| Answer                           | Config                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| This folder                      | `paths.code` and `paths.docs`: the folders that exist                                      |
+| A GitHub repository              | `repos: ["owner/name"]` (or `{"repo", "code", "docs"}` when the folders are clear)         |
+| A folder on this computer        | `repos: [{"path": "../app"}]` (with `code`/`docs` when clear); read in place, never cloned |
+| Its public website               | `product.siteUrl`                                                                          |
+| A file exported from my helpdesk | `paths.tickets`: the folder that holds it                                                  |
+| A simple website                 | `store: markdown`, `publish.target: site`, `site.title`                                    |
+| A website that reads from Sanity | `store: sanity`, `publish.sanity.projectId` and `dataset`                                  |
+| Pages for my docs site           | `store: markdown`, `publish.target: markdown`, `paths.articles`: its content folder        |
+| Who reads it                     | `identity.audience`                                                                        |
+
+Not in the question, for people who ask for it (in Other, or later with "change setup"): Markdown kept in git and pushed to Sanity as drafts, `store: markdown` with `publish.target: sanity`.
 
 ## What setup writes
 
@@ -31,4 +60,4 @@ Then continue with what the user asked (usually Plan).
 
 ## Reset
 
-"Reset my setup" → ask the questions again with the current values pre-filled, and rewrite the config. Never delete the plan, the articles or the kit.
+"Reset my setup" or "change setup" → ask the questions again with the current values pre-filled, and rewrite the config. Never delete the plan, the articles or the kit.

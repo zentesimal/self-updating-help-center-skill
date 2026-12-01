@@ -34,7 +34,21 @@ Ask what the user wants when it isn't clear, then do only that part: "plan my he
 
 ## 1. Setup (first run)
 
-If `node <skill>/scripts/config.mjs` finds no config (exit code 4), run setup before anything else: [`references/setup.md`](references/setup.md). One `AskUserQuestion` (product and app URL; where the questions come from; where articles live and go; who reads them), write `help-center.config.json` and the kit (`help-kit/voice.md`), run `node <skill>/scripts/setup.mjs` (the variable names the config needs in `.env`, never values; the `.gitignore` lines for secrets and personal data), show the config in one line, then continue with what the user asked. Never ask again unless they say "reset setup" or a needed key is missing.
+Run `node <skill>/scripts/config.mjs` first. If it finds no config (exit code 4), nothing else happens until the user picks one of these, in one `AskUserQuestion`:
+
+- **"Set it up first (recommended)"**: about two minutes, then every article is built from the real product, the customers' questions, real screenshots and an SEO check.
+- **"Just one article now, as Markdown"** and **"Just one article now, as HTML"**: say plainly in their descriptions that without setup the article is a generic guess (no customer questions, no checked buttons or menu names, no screenshots, no plan), so it will be much worse and may be unusable.
+
+Never offer the bundled example (`examples/acme-bookings`) or any other sample as the help center to work on, and never ask "which help center should I write for?": the example is for people trying the skill by hand. A folder with no product in it (this skill's own repo, an empty folder) gets the same question; setup then asks where the product is.
+
+**Setup**: [`references/setup.md`](references/setup.md). One `AskUserQuestion` in plain words (where to learn about the product: this folder, a GitHub repository, a folder on this computer or its public website; where customers' questions come from; what kind of help center: a simple static website, a website that reads from Sanity, or pages for an existing docs site; who reads it), one follow-up only for what wasn't found, then write `help-center.config.json` and the kit (`help-kit/voice.md`), run `node <skill>/scripts/setup.mjs` (the variable names the config needs in `.env`, never values; the `.gitignore` lines for secrets and personal data), show the config in one line, and continue with what the user asked. "Write the next article" on an empty plan runs Plan first (say so in one line). Never ask again unless they say "reset setup" or a needed key is missing.
+
+**One article without setup** (only when the user picked it):
+
+1. The topic: the one they asked for, else ask for it in one question.
+2. Write from what is really there: this folder's code and docs, and what the user typed. Every step, button or menu name you can't confirm is written as unconfirmed ("probably **Settings → Team**, unconfirmed"), never as fact.
+3. One file in the current folder: `<slug>.md` (front matter as in [`references/article-format.md`](references/article-format.md)) or `<slug>.html` (one self-contained page with inline CSS, readable on a phone, no external scripts). It opens with a visible notice: "Written without setup: the steps and names on screen are unconfirmed. Set up the help center skill for an article based on your product."
+4. The reply repeats the warning in one line and offers setup. Nothing else: no config, plan, `help-kit/`, `.env` or `.gitignore` changes, no screenshots, no publishing.
 
 ## 2. Plan
 
@@ -43,7 +57,7 @@ Goal: `help-plan.csv` with one row per job a reader needs done, ranked by how ma
 1. **Questions people ask** (demand), any that exist:
    - a ticket or chat export: `node <skill>/scripts/tickets.mjs [file]` strips emails, phones, long numbers, links with tokens and names, writes `.help-center/tickets.redacted.jsonl` and prints the common words. Read the redacted file in chunks, never the raw export.
    - a helpdesk connector or MCP the session already has (Zendesk, Intercom, Crisp, Freshdesk, HubSpot…): read recent conversations through it, keeping only paraphrases and counts.
-2. **What the product does** (supply): `paths.code` and `paths.docs`, plus the repositories in `repos` (`node <skill>/scripts/repos.mjs sync` clones or updates them into `.help-center/repos/` first). Read routes and navigation labels, settings screens, translation files (the exact UI words), docs and the changelog, and record each feature with its use cases and files in the features sheet (`features.mjs add`, then `features.mjs sync`). `features.mjs gaps` lists the features no plan row covers yet: each use case a reader needs becomes a row.
+2. **What the product does** (supply): `paths.code` and `paths.docs`, plus the repositories in `repos` (`node <skill>/scripts/repos.mjs sync` clones or updates them into `.help-center/repos/` first; a local folder is read where it is and never changed), plus the public website in `product.siteUrl` (home, features, pricing, docs and changelog pages: features, use cases and the product's own words; steps and on-screen names still come from the code, docs or the live app). Read routes and navigation labels, settings screens, translation files (the exact UI words), docs and the changelog, and record each feature with its use cases and files in the features sheet (`features.mjs add`, then `features.mjs sync`). `features.mjs gaps` lists the features no plan row covers yet: each use case a reader needs becomes a row.
 3. **What already exists**: the current help center (`product.helpUrl`, its sitemap, or the CMS), so rows aren't duplicated.
 4. **Group** questions into jobs (one job = one article), count each group (`demand`), write `evidence` as a paraphrase with the count ("12 of 340: can't find how to move a booking"), and the `question` in the reader's words. Add jobs from step 2 nobody asked about yet with demand 0, and mark jobs already covered as `published`.
 5. Write rows with `node <skill>/scripts/plan.mjs add '<json array>'` (never hand-edit the CSV in a way that breaks quoting), then `plan.mjs check` and `plan.mjs` for the summary.
@@ -82,16 +96,16 @@ Run after a release, monthly, or when asked "what's out of date?": [`references/
 
 ## Scripts
 
-| Script                | Does                                                              |
-| --------------------- | ----------------------------------------------------------------- |
-| `setup.mjs`           | `.env` variable names and `.gitignore` lines (safe to re-run)     |
-| `repos.mjs`           | clones or updates the product repos in `repos` (`status`, `sync`) |
-| `features.mjs`        | the features sheet: add, sync coverage, gaps, check               |
-| `tickets.mjs`         | reads CSV/JSON/JSONL exports, redacts personal data, common words |
-| `plan.mjs`            | the plan sheet: summary, next, add, set, check, sync, show, init  |
-| `articles.mjs`        | list, scaffold (`new`), show articles                             |
-| `check-article.mjs`   | the measurable part of the SEO/GEO score                          |
-| `capture-screens.mjs` | screenshots from `shots.json`, with login sessions and redaction  |
-| `build-site.mjs`      | the static help-center site                                       |
-| `sanity.mjs`          | `status`, `pull` (`--all`), `push` (draft), `--emit` for the MCP  |
-| `stale.mjs`           | Refresh: stale articles, old screenshots, uncovered changes       |
+| Script                | Does                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| `setup.mjs`           | `.env` variable names and `.gitignore` lines (safe to re-run)                                   |
+| `repos.mjs`           | clones or updates the product repos in `repos`; reads local folders in place (`status`, `sync`) |
+| `features.mjs`        | the features sheet: add, sync coverage, gaps, check                                             |
+| `tickets.mjs`         | reads CSV/JSON/JSONL exports, redacts personal data, common words                               |
+| `plan.mjs`            | the plan sheet: summary, next, add, set, check, sync, show, init                                |
+| `articles.mjs`        | list, scaffold (`new`), show articles                                                           |
+| `check-article.mjs`   | the measurable part of the SEO/GEO score                                                        |
+| `capture-screens.mjs` | screenshots from `shots.json`, with login sessions and redaction                                |
+| `build-site.mjs`      | the static help-center site                                                                     |
+| `sanity.mjs`          | `status`, `pull` (`--all`), `push` (draft), `--emit` for the MCP                                |
+| `stale.mjs`           | Refresh: stale articles, old screenshots, uncovered changes                                     |

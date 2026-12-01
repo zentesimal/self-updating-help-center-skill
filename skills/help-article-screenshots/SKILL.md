@@ -10,7 +10,7 @@ description: >-
 
 # Help article: screenshots
 
-Part of the help-center flow (`help-center` skill, a sibling of this one); scripts in `../help-center/scripts/` (`<hc>/scripts/` below). Runs after **help-article-draft**, before **help-article-seo**.
+Part of the help-center flow (`help-center` skill, a sibling of this one); scripts in `../help-center/scripts/` (`<hc>/scripts/` below). Runs after **help-article-draft**, before **help-article-seo**. No config yet (`node <hc>/scripts/config.mjs` exits 4)? There's no app or article to screenshot: say so and offer the help-center skill's setup. Never use the bundled example instead.
 
 **`store: sanity`** (Sanity holds the articles): `node <hc>/scripts/sanity.mjs pull <slug>` first (it downloads the current pictures), and `sanity.mjs push <slug>` at the end (it uploads only new or retaken pictures).
 

@@ -41,8 +41,9 @@ A sheet that names columns differently keeps its names: map them in the config, 
 - **Translation files**: the exact labels users see, in every language.
 - **Settings and forms**: each setting a user must understand is a candidate ("Choose when reminders go out").
 - **Docs and changelog**: features and their limits; recent releases are the first to need articles.
+- **The public website** (`product.siteUrl`): the home, features, pricing, docs and changelog pages say what the product does, for whom, and in which words. Use it for features, use cases and wording, never for steps: a feature known only from the site still gets a plan row, and its steps are checked in the code, the docs or the live app, or asked. A page you read can go in `docs` in the features sheet.
 
-Record the files you'd write each article from in `sources`: Refresh uses them to tell when an article goes stale. A file in a cloned repo is written `owner/name:path` (`acme/app:src/staff/WorkingHours.tsx`).
+Record the files you'd write each article from in `sources`: Refresh uses them to tell when an article goes stale. A file in a cloned repo is written `owner/name:path` (`acme/app:src/staff/WorkingHours.tsx`); in a local folder from `repos`, `local/<folder>:path` (`local/app:src/staff/WorkingHours.tsx`).
 
 ## The features sheet
 
