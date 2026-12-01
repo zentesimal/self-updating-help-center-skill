@@ -10,7 +10,8 @@
 // Sources in a cloned repo are written `owner/name:path/to/file` in the plan and the front matter.
 // A local folder ({"path": "../app"}) is read where it is: never cloned, fetched or checked out (it's the user's own
 // working copy); its sources are written `local/<folder>:path/to/file`.
-// Private repos: the user's git credentials, or the GitHub CLI (`gh auth login`) when it's installed.
+// Private repos: the user's git credentials, or the GitHub CLI (`gh auth login`) when it's installed. A failure says
+// what to do next in plain steps (install the CLI, sign in, check the name); `status` says whether the CLI is signed in.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -82,43 +83,82 @@ function describe(r) {
   }
 }
 
+const isGitHub = (r) => /github\.com/.test(r.url || '')
+const ghSignedIn = () => {
+  try {
+    run('gh', ['auth', 'status', '--hostname', 'github.com'])
+    return true
+  } catch {
+    return false
+  }
+}
+// The GitHub CLI's login, lent to one git command (what `gh auth setup-git` would save for good). A repo cloned
+// with `gh repo clone` needs it to fetch when the user said no to "Authenticate Git" in `gh auth login`.
+const GH_CREDENTIALS = [
+  '-c',
+  'credential.https://github.com.helper=',
+  '-c',
+  'credential.https://github.com.helper=!gh auth git-credential'
+]
+
+// What to do when a repo can't be read, in steps someone who never set up GitHub access can follow.
+function accessHint(r) {
+  if (!isGitHub(r)) {
+    const host = (String(r.url).match(/^(?:[\w+]+:\/\/)?(?:[^@/]+@)?([^/:]+)/) || [])[1]
+    return `Private repo? Give git access to ${host || 'its host'} (an SSH key or a credential helper, see the host's docs), then sync again`
+  }
+  if (!has('gh'))
+    return 'Private repo? Sign in to GitHub once: install the GitHub CLI (https://cli.github.com; Mac: `brew install gh`, Windows: `winget install --id GitHub.cli`), run `gh auth login` in a terminal and press Enter at each question, then sync again'
+  if (!ghSignedIn())
+    return 'Private repo? Sign in to GitHub once: run `gh auth login` in a terminal and press Enter at each question, then sync again'
+  return `You're signed in to GitHub, so check the name is right and that your account can open https://github.com/${r.repo} in the browser (GitHub says "not found" for a private repo you can't see)`
+}
+
+function githubAccess() {
+  if (!has('gh'))
+    return 'GitHub: public repos need nothing; a private one needs the GitHub CLI (https://cli.github.com, then `gh auth login`) or your own git credentials'
+  return ghSignedIn()
+    ? 'GitHub: signed in with the GitHub CLI, private repos your account can open work'
+    : 'GitHub: public repos need nothing; for a private one run `gh auth login` in a terminal and press Enter at each question'
+}
+
 function clone(r) {
   mkdirSync(dirname(r.dir), { recursive: true })
   const branch = r.branch ? ['--branch', r.branch] : []
+  let err
   try {
     run('git', ['clone', '--quiet', '--filter=blob:none', ...branch, r.url, r.dir])
     return
   } catch (e) {
-    // a private GitHub repo: the GitHub CLI has its own login
-    if (/github\.com/.test(r.url) && has('gh')) {
-      try {
-        run('gh', [
-          'repo',
-          'clone',
-          r.repo,
-          r.dir,
-          '--',
-          '--quiet',
-          '--filter=blob:none',
-          ...branch
-        ])
-        return
-      } catch (e2) {
-        throw new Error(
-          `${errText(e2)}. Private repo? Run \`gh auth login\` (or set up git credentials) and sync again`
-        )
-      }
-    }
-    throw new Error(
-      `${errText(e)}. Private repo? Set up git credentials${/github\.com/.test(r.url) ? ' or install the GitHub CLI and run `gh auth login`' : ''}, then sync again`
-    )
+    err = e
   }
+  // a private GitHub repo: the GitHub CLI has its own login (signed out, it can only fail with a less useful error)
+  if (isGitHub(r) && has('gh') && ghSignedIn()) {
+    try {
+      run('gh', ['repo', 'clone', r.repo, r.dir, '--', '--quiet', '--filter=blob:none', ...branch])
+      return
+    } catch (e) {
+      err = e
+    }
+  }
+  throw new Error(`${errText(err)}. ${accessHint(r)}`)
 }
 
 function update(r) {
   // the clone is ours (inside the work folder): follow the remote exactly, local edits are not expected
   const branch = r.branch || git(r.dir, 'rev-parse', '--abbrev-ref', 'HEAD')
-  git(r.dir, 'fetch', '--quiet', '--filter=blob:none', 'origin', branch)
+  const fetch = (auth = []) =>
+    run('git', [...auth, '-C', r.dir, 'fetch', '--quiet', '--filter=blob:none', 'origin', branch])
+  try {
+    fetch()
+  } catch (e) {
+    if (!isGitHub(r) || !has('gh')) throw new Error(`${errText(e)}. ${accessHint(r)}`)
+    try {
+      fetch(GH_CREDENTIALS)
+    } catch (e2) {
+      throw new Error(`${errText(e2)}. ${accessHint(r)}`)
+    }
+  }
   git(r.dir, 'checkout', '--quiet', '-B', branch, 'FETCH_HEAD')
 }
 
@@ -131,6 +171,7 @@ if (!cfg.repos.length) {
 
 if (cmd === 'status') {
   for (const r of cfg.repos) console.log(`${r.repo}  [${roles(r)}]  ${describe(r)}`)
+  if (cfg.repos.some(isGitHub)) console.log(githubAccess())
   process.exit(0)
 }
 

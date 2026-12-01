@@ -16,7 +16,7 @@ One `AskUserQuestion`, four questions in plain words (no config names in the lab
 
 1. **"Where can I learn about your product?"** (`multiSelect: true`: several can apply; the more, the better the articles)
    - **"This folder"**: "Your app's code or docs are here." Only when code or docs were found here.
-   - **"A GitHub repository"**: "I read its code and docs (a private one works after `gh auth login`)." Name the repo found; otherwise "type owner/name in Other".
+   - **"A GitHub repository"**: "I read its code and docs (a private one needs a one-time GitHub sign-in; I'll show you how)." Name the repo found; otherwise "type owner/name in Other".
    - **"A folder on this computer"**: "Another copy of your code, read where it is and never changed." Name the sibling folder found.
    - **"Its public website"**: "I read your site for features and the words you use." Name the URL found.
 2. **"Where do your customers' questions come from?"**
@@ -55,7 +55,7 @@ Not in the question, for people who ask for it (in Other, or later with "change 
 2. `help-kit/voice.md` from [`voice.example.md`](voice.example.md), with the audience and product filled in. The user can edit it any time; the draft skill reads it before every article. Put a `logo.png` or `logo.svg` in `help-kit/` for the site.
 3. `node <skill>/scripts/setup.mjs`: adds to `.env` the variable names the config needs (`SANITY_API_TOKEN` for Sanity, a commented `CHROMIUM_PATH`), never a value, and to `.gitignore` the lines that keep secrets and personal data out of git: `.env`, `.help-center/` (redacted tickets, saved logins, Sanity copies, cloned repos), the tickets folder (raw exports), and the built site unless the user wants it in git (`--commit-site`). Tell the user where to paste the token; [`.env.example`](../../../.env.example) documents every variable.
 4. `help-plan.csv` with the header (`plan.mjs init`), unless a plan already exists: then map its column names in `plan.columns` instead of renaming them. [`help-plan.example.csv`](help-plan.example.csv) shows a filled one (every status, demand from tickets and from the product). Both sheets are committed: they're the backlog. Then `help-features.csv` (`features.mjs init`; sample: [`help-features.example.csv`](help-features.example.csv)).
-5. With `repos`: `node <skill>/scripts/repos.mjs sync`. A private repo needs the user's git credentials or `gh auth login`; if it fails, say so and carry on with what's local.
+5. With `repos`: `node <skill>/scripts/repos.mjs sync`. If a repo fails, carry on with what's local and pass on the script's next step in plain words, once. For someone who never signed in to GitHub, that's the README's "No GitHub access yet?": install the GitHub CLI (cli.github.com; Mac `brew install gh`, Windows `winget install --id GitHub.cli`), run `gh auth login` in their own terminal and press Enter at each question (it's interactive: don't run it for them), then say "sync the repos". Never ask for a token or put one in the config or `.env`.
 6. For Sanity: check `node <skill>/scripts/sanity.mjs status`. Without `SANITY_API_TOKEN` (Editor role, in `.env`), say that pulls and pushes will go through the Sanity MCP (`pull` prints the query, `push --emit` writes the document). With `store: sanity` and articles already in Sanity, run `sanity.mjs pull --all` so the plan can mark what's covered.
 
 Then continue with what the user asked (usually Plan).

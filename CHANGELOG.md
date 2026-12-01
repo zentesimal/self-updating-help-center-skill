@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-01)
+
+- **Help with GitHub access**: when a repo in `repos` can't be cloned or updated, `repos.mjs` says what to do next in plain steps (install the GitHub CLI, run `gh auth login`, or check the repo name when you're already signed in), and `repos.mjs status` says whether the GitHub CLI is signed in. The README has a short "No GitHub access yet?" section.
+- **Updates of repos cloned with the GitHub CLI** no longer fail when git itself has no GitHub login: the fetch borrows the CLI's login for that one command.
+
 ## 0.2.1 (2026-12-01)
 
 - **"Skip for now"** in setup's "Where do your customers' questions come from?": start from what the product does without choosing a question source; after the plan, one line says a ticket export or a connected helpdesk re-ranks it by what customers ask.

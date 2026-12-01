@@ -152,12 +152,22 @@ node <hc>/scripts/repos.mjs          # what's cloned, branch and last commit
 
 - `owner/name` means GitHub; any git URL works for other hosts. `code` and `docs` pick folders (default: the whole repo as code).
 - Clones go to `.help-center/repos/` (gitignored), with full history but file contents only when read, so big repos stay small. Plan reads them for features and labels; Refresh follows their commits.
-- **Private repos** use the credentials git already has (SSH key, credential helper), or the GitHub CLI: `gh auth login` once. No token goes in the config or `.env`.
+- **Private repos** use the credentials git already has (SSH key, credential helper), or the GitHub CLI: `gh auth login` once (see [No GitHub access yet?](#no-github-access-yet)). No token goes in the config or `.env`.
 - Sources inside a cloned repo are written `owner/name:path` in the plan and the articles (`your-org/app:src/settings/Reminders.tsx`).
 - **A folder on your computer** (a checkout you already have): `"repos": [{"path": "../app", "code": ["src"], "docs": ["docs"]}]` (or just `"../app"`, `"~/code/app"`). It's read where it is and never cloned, pulled or changed; its sources are written `local/app:path`, and Refresh follows its git history (file dates when it isn't a git repo).
 - **Your public website**: `"product": {"siteUrl": "https://example.com"}`. Planning reads its home, features, pricing, docs and changelog pages for features and your own words; the steps in each article still come from the code, the docs or the live app.
 
 Then `features.mjs` keeps `help-features.csv`, what the product can do, and `features.mjs gaps` lists the features no article covers yet.
+
+#### No GitHub access yet?
+
+A public repo needs nothing. For a private one, sign in to GitHub once with the GitHub CLI:
+
+1. Install it: [cli.github.com](https://cli.github.com) (Mac: `brew install gh`, Windows: `winget install --id GitHub.cli`).
+2. In a terminal, run `gh auth login` and press Enter at each question (GitHub.com, HTTPS, yes to "Authenticate Git", log in with a web browser). It shows a one-time code and opens github.com: paste the code and approve.
+3. Sync again: `node <hc>/scripts/repos.mjs sync`, or ask Claude to "sync the repos".
+
+`node <hc>/scripts/repos.mjs` (no argument) says whether you're signed in. Still "Repository not found"? Check the `owner/name`, and that your GitHub account can open the repo in the browser: GitHub says "not found" for a private repo you can't see. Already use an SSH key or another git login? That works too, no CLI needed.
 
 ### 4. Screenshots
 
