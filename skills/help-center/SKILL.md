@@ -61,7 +61,7 @@ Goal: `help-plan.csv` with one row per job a reader needs done, ranked by how ma
 3. **What already exists**: the current help center (`product.helpUrl`, its sitemap, or the CMS), so rows aren't duplicated.
 4. **Group** questions into jobs (one job = one article), count each group (`demand`), write `evidence` as a paraphrase with the count ("12 of 340: can't find how to move a booking"), and the `question` in the reader's words. Add jobs from step 2 nobody asked about yet with demand 0, and mark jobs already covered as `published`.
 5. Write rows with `node <skill>/scripts/plan.mjs add '<json array>'` (never hand-edit the CSV in a way that breaks quoting), then `plan.mjs check` and `plan.mjs` for the summary.
-6. Show the user the top of the plan (by demand) and the categories; adjust with them. They curate: rows they don't want get `to ignore`.
+6. Show the user the top of the plan (by demand) and the categories; adjust with them. They curate: rows they don't want get `to ignore`. With no question source (they answered "No questions yet" or "Skip for now" in setup), say in one line that the order comes from the product alone and that a ticket export in `paths.tickets` or a connected helpdesk re-ranks it by what customers ask.
 
 ## 3. Write, illustrate, check
 

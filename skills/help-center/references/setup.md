@@ -23,6 +23,7 @@ One `AskUserQuestion`, four questions in plain words (no config names in the lab
    - **"A file exported from my helpdesk"**: name the file found (recommended when there is one).
    - **"My connected helpdesk"**: only when a helpdesk connector or MCP is connected.
    - **"No questions yet"**: "I start from what the product does."
+   - **"Skip for now"**: "I start from what the product does. Add a ticket export or connect your helpdesk any time and I'll re-rank the plan by what customers ask." Always offered, last.
 3. **"What kind of help center do you want?"**
    - **"A simple website"**: "Ready-made pages you upload to any host (Netlify, Vercel, GitHub Pages). No CMS, no server." Recommended when nothing else was found.
    - **"A website that reads from Sanity"**: "Your team edits articles in Sanity Studio and your site shows them. I save every article there as a draft." Recommended when a Sanity project was found.
@@ -40,6 +41,7 @@ Then **one follow-up**, only for what the answers need and the look-around didn'
 | A folder on this computer        | `repos: [{"path": "../app"}]` (with `code`/`docs` when clear); read in place, never cloned |
 | Its public website               | `product.siteUrl`                                                                          |
 | A file exported from my helpdesk | `paths.tickets`: the folder that holds it                                                  |
+| No questions yet, Skip for now   | nothing: no follow-up about questions; Plan works from the product alone                   |
 | A simple website                 | `store: markdown`, `publish.target: site`, `site.title`                                    |
 | A website that reads from Sanity | `store: sanity`, `publish.sanity.projectId` and `dataset`                                  |
 | Pages for my docs site           | `store: markdown`, `publish.target: markdown`, `paths.articles`: its content folder        |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+- **"Skip for now"** in setup's "Where do your customers' questions come from?": start from what the product does without choosing a question source; after the plan, one line says a ticket export or a connected helpdesk re-ranks it by what customers ask.
+
 ## 0.2.0 (2026-12-01)
 
 - **Setup comes first**: with no `help-center.config.json`, the skill asks whether to set up (recommended) or write just one article as a Markdown or HTML file, with a clear warning that without setup the article is a generic, unconfirmed draft. It never works on the bundled example instead.
