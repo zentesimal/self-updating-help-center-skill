@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-01)
+
+- **Sanity setup for people without Sanity**: choosing "A website that reads from Sanity" when none is found no longer asks for a project ID. The skill signs you in, creates the project and a Studio in `studio/`, adds the help-center schema and deploys it ([sanity-setup.md](skills/help-center/references/sanity-setup.md)). With an existing project, it adds the types to your Studio.
+- **`sanity-schema.mjs`**: writes the whole help-center schema into your Studio: the article, the category, the FAQ item, and the callout, quote and table blocks the articles use. It's generated from `publish.sanity` in the config, so the field names always match what `push` writes. It never touches a Studio that already has its own article type.
+- **`sanity.mjs categories`**: lists the plan's categories and which ones Sanity is missing; `--create` makes them (token), `--emit` for the Sanity MCP.
+- **`sanity.mjs status`** also says whether the Studio has the help types. `setup.mjs` keeps the Studio's `node_modules/` and build output out of git.
+
 ## 0.2.2 (2026-12-01)
 
 - **Help with GitHub access**: when a repo in `repos` can't be cloned or updated, `repos.mjs` says what to do next in plain steps (install the GitHub CLI, run `gh auth login`, or check the repo name when you're already signed in), and `repos.mjs status` says whether the GitHub CLI is signed in. The README has a short "No GitHub access yet?" section.

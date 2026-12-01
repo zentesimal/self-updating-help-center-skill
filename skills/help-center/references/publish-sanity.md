@@ -64,24 +64,16 @@ Pictures are only uploaded again when the file changed (`sanityAssets` in the fr
 
 A schema without callouts, quotes or tables: keep to headings, lists, paragraphs and images, or adapt `scripts/portable-text.mjs`.
 
-## A schema to start from
+## The schema
 
-No help-center schema yet? Add these types to your Studio (`schemaTypes/`), then create the categories in Studio:
+No help-center types in your Studio yet? `node <skill>/scripts/sanity-schema.mjs` writes `schemaTypes/helpCenter.ts` into it and registers it (`--print` shows the file without writing). It's generated from this config, so the field names always match what `push` writes. It defines:
 
-```ts
-// helpCategory: title, slug, language, order, optional parent
-defineType({
-  name: 'helpCategory',
-  type: 'document',
-  fields: [
-    defineField({ name: 'title', type: 'string' }),
-    defineField({ name: 'slug', type: 'slug', options: { source: 'title' } }),
-    defineField({ name: 'language', type: 'string' }),
-    defineField({ name: 'order', type: 'number' }),
-    defineField({ name: 'parent', type: 'reference', to: [{ type: 'helpCategory' }] })
-  ]
-})
-// helpArticle: the fields in the config's "fields", with body as an array of block, image (with alt), callout, quote, table
-```
+- `helpArticle`: the fields above, in a Content and an SEO tab; `body` takes blocks (h2, h3, lists, bold, italic, links), images with alt text, `callout`, `quote` and `table`.
+- `helpCategory`: title, slug, language, order and an optional parent.
+- `faqItem` (question, answer), `callout` (tone, text, href), `quote` (text, attribution), `table` → `row` → `cell` (rich text).
+
+Then `npx sanity schemas deploy` in the Studio. Rename a field in `fields` and run `sanity-schema.mjs --force` to regenerate it. If your Studio already has an article type, the script won't touch it: map its names in `fields` instead. No project or Studio at all: [sanity-setup.md](sanity-setup.md).
+
+Every article needs a category. `sanity.mjs categories` lists the plan's categories and which ones Sanity is missing. `--create` makes them (token), and `--emit` writes them for the MCP. They're created published, so article drafts can reference them.
 
 Publishing on the website side (routes, JSON-LD, sitemap) is your site's job; this skill fills the content.

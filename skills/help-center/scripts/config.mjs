@@ -60,6 +60,8 @@ export const DEFAULTS = {
       projectId: null,
       dataset: 'production',
       apiVersion: '2024-01-01',
+      // the Studio folder in this project, when it isn't found on its own (sanity-schema.mjs writes the schema there)
+      studio: null,
       documentType: 'helpArticle',
       categoryType: 'helpCategory',
       fields: {

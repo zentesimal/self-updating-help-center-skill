@@ -7,11 +7,13 @@
 //            user pastes their own token. Names already there are left alone.
 // gitignore  adds the lines that keep personal data and secrets out of git: .env, the work folder (redacted
 //            tickets, saved logins, Sanity copies, cloned repos), the raw ticket exports, and the built site
-//            (unless --commit-site). The plan and features sheets stay committed: they're the backlog.
+//            (unless --commit-site). With a Sanity Studio in the project: its node_modules and build
+//            output. The plan and features sheets stay committed: they're the backlog.
 // Both run when no command is given.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { die, loadConfig } from './config.mjs'
+import { findStudio } from './sanity-schema.mjs'
 
 const args = process.argv.slice(2)
 let cfg
@@ -68,11 +70,18 @@ if (todo.includes('gitignore')) {
     return r && !r.startsWith('..') ? r.split('\\').join('/') : null
   }
   const dir = (p) => (rel(p) ? `${rel(p)}/` : null)
+  const sanity = cfg.store === 'sanity' || cfg.publish.target === 'sanity'
+  const studio = sanity ? findStudio(cfg) : null
+  const inStudio = (sub) => (studio && rel(studio) ? `${rel(studio)}/${sub}` : null)
   const wanted = [
     '.env',
     dir(cfg.dirs.work),
     dir(cfg.dirs.tickets),
-    !args.includes('--commit-site') && cfg.publish.target === 'site' && dir(cfg.dirs.site)
+    !args.includes('--commit-site') && cfg.publish.target === 'site' && dir(cfg.dirs.site),
+    // a Studio made by `sanity init` keeps its own .gitignore; these cover one without it
+    inStudio('node_modules/'),
+    inStudio('dist/'),
+    inStudio('.sanity/')
   ].filter(Boolean)
   const path = join(cfg.project, '.gitignore')
   const have = new Set(

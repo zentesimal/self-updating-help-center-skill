@@ -60,6 +60,36 @@ Try it without your own data: `cd examples/acme-bookings` (an invented booking a
 
 `help-center` runs the whole flow and calls the other three in order. The scripts (`skills/help-center/scripts/`) also run from a plain terminal, so other agents and CI can use them.
 
+### The flow
+
+```mermaid
+flowchart TD
+    ASK(["Plan our help center"]) --> CFG{"help-center.config.json?"}
+    CFG -- "No: set it up" --> SETUP["<b>Setup</b> (first run only)<br/>4 questions → config + help-kit/voice.md"]
+    CFG -- "No: just one article" --> ONE["One Markdown or HTML file<br/>generic, steps unconfirmed"]
+    CFG -- "Yes" --> PLAN
+    SETUP --> PLAN["<b>Plan</b><br/>tickets + code, docs, repos, website<br/>→ help-plan.csv ranked by how many asked"]
+    PLAN --> NEXT["plan.mjs next<br/>the most-asked row"]
+
+    subgraph ARTICLE ["For each article"]
+        DRAFT["<b>help-article-draft</b><br/>write or update from the real product"]
+        SHOTS["<b>help-article-screenshots</b><br/>real app, redacted, Open Graph crop"]
+        SEO["<b>help-article-seo</b><br/>0–100 score, fixes you approve"]
+        DRAFT --> SHOTS --> SEO
+    end
+
+    NEXT --> DRAFT
+    SEO --> REVIEW{"Your review"}
+    REVIEW -- "next article" --> NEXT
+    REVIEW -- "publish it" --> PUB["<b>Publish</b> (only when you ask)<br/>static site · Sanity draft · Markdown"]
+
+    PUB -. "after a release or monthly" .-> REFRESH["<b>Refresh</b>: stale.mjs<br/>stale articles, old screenshots,<br/>changes no article covers"]
+    REFRESH -- "needs update" --> DRAFT
+    REFRESH -- "new features or questions" --> PLAN
+```
+
+With `"store": "sanity"`, each article starts with `sanity.mjs pull <slug>` and ends with `sanity.mjs push <slug>`. Screenshots are uploaded to Sanity on that push.
+
 ## Configuration
 
 `help-center.config.json` in your project root (or `.claude/help-center.config.json`). Every key has a default; the file holds only what you change. Documented example: [`skills/help-center/references/help-center.config.example.json`](skills/help-center/references/help-center.config.example.json).
@@ -77,7 +107,7 @@ Try it without your own data: `cd examples/acme-bookings` (an invented booking a
 | `screenshots.redact`     | `[]`                                                                                                 | in-page replacements before every screenshot (account name → "Demo Account")                                                                                                                                                     |
 | `store`                  | `markdown`                                                                                           | where articles live: Markdown files, or `sanity` (drafts written straight there)                                                                                                                                                 |
 | `publish.target`         | `markdown`                                                                                           | `site`, `sanity` or `markdown` (always `sanity` when `store` is `sanity`)                                                                                                                                                        |
-| `publish.sanity`         | `helpArticle` schema                                                                                 | project, dataset and field names                                                                                                                                                                                                 |
+| `publish.sanity`         | `helpArticle` schema                                                                                 | project, dataset, field names and the Studio folder (`studio`, found on its own when it is in the project)                                                                                                                       |
 | `site.*`                 | neutral colours                                                                                      | title, base URL, logo, every colour for light and dark, font, header links                                                                                                                                                       |
 | `credit`                 | `true`                                                                                               | the one-line credit in the site footer                                                                                                                                                                                           |
 
@@ -199,11 +229,22 @@ A public repo needs nothing. For a private one, sign in to GitHub once with the 
    "publish": { "sanity": { "projectId": "abc123xy", "dataset": "production" } }
    ```
 
-2. **Schema.** Already have help articles? Map your field names in `publish.sanity.fields` (and `documentType`, `categoryType`, `faqItem`). Starting fresh? Add the starter `helpArticle` and `helpCategory` types from [publish-sanity.md](skills/help-center/references/publish-sanity.md) to your Studio, deploy it, and create your categories.
+2. **Schema.** Already have help articles? Map your field names in `publish.sanity.fields` (and `documentType`, `categoryType`, `faqItem`). Starting fresh? Ask "set up Sanity" in Claude Code: it creates the project and a Studio in `studio/`, adds the help-center types and deploys them ([sanity-setup.md](skills/help-center/references/sanity-setup.md)). By hand:
+
+   ```bash
+   npx sanity@latest login
+   npx sanity@latest projects create "My Help Center" --dataset production --dataset-visibility public
+   npx sanity@latest init -y --project <id> --dataset production --template clean --typescript --output-path ./studio --no-git
+   node <hc>/scripts/sanity-schema.mjs        # writes studio/schemaTypes/helpCenter.ts and registers it
+   cd studio && npx sanity schemas deploy
+   ```
+
+   After the plan is built, `node <hc>/scripts/sanity.mjs categories --create` creates its categories in Sanity.
+
 3. **Access**, one of:
    - **A token**: sanity.io/manage → your project → API → Tokens → Add API token. **Viewer** is enough to pull articles; **Editor** to save drafts. Paste it as `SANITY_API_TOKEN=` in `.env`.
    - **No token**: connect the Sanity MCP in Claude Code. The scripts then print the GROQ query to run and write the document to save (`push --emit`); slower for a whole help center, but nothing to store.
-4. **Check**: `node <hc>/scripts/sanity.mjs status` shows the project and whether a token is set; with a token it also checks access and lists your categories.
+4. **Check**: `node <hc>/scripts/sanity.mjs status` shows the project, whether a token is set and whether the Studio has the help types; with a token it also checks access and lists your categories.
 5. **Existing articles**: `node <hc>/scripts/sanity.mjs pull --all` brings them in, so the plan marks what's already covered and nothing is written twice.
 
 Every write is a **draft**. Publishing happens only when you ask for a given article, and a push never overwrites an article someone edited in Studio after it was pulled. Body mapping (callouts, quotes, tables, images): [publish-sanity.md](skills/help-center/references/publish-sanity.md).

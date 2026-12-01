@@ -5,6 +5,11 @@
 //
 // usage:
 //   sanity.mjs status                                     can the script reach Sanity (project, dataset, token)?
+//                                                         is there a local Studio, and does it have the help types?
+//   sanity.mjs categories [--create | --emit]             the plan's categories and which are missing in Sanity;
+//                                                         --create makes the missing ones (token), --emit writes
+//                                                         them for the Sanity MCP. Categories are created published:
+//                                                         an article draft can only reference a published category
 //   sanity.mjs pull <slug> [--from doc.json] [--no-images] [--category-slug s]
 //                                                         Sanity → <articles>/<slug>/index.md (+ images/)
 //   sanity.mjs pull --all [--from docs.json] [--images]   every article (pictures stay in Sanity unless --images);
@@ -24,9 +29,10 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { extname, join, relative, resolve } from 'node:path'
 import { articlePath, imagesIn, listArticles, readArticle, writeArticle } from './articles.mjs'
-import { die, env, flag, isDir, loadConfig, today } from './config.mjs'
+import { die, env, flag, isDir, loadConfig, slugify, today } from './config.mjs'
 import { loadPlan } from './plan.mjs'
 import { key, toMarkdown, toPortableText } from './portable-text.mjs'
+import { findStudio, studioTypes } from './sanity-schema.mjs'
 
 const args = process.argv.slice(2)
 const cmd = args[0]
@@ -106,6 +112,18 @@ if (cmd === 'status') {
   console.log(
     `project ${S.projectId} · dataset ${S.dataset} · type ${S.documentType} · token ${token ? 'set' : 'missing (use --emit with the Sanity MCP)'}`
   )
+  const studio = findStudio(cfg)
+  if (!studio)
+    console.log(
+      `studio: none found in this project (fine if your Studio lives elsewhere; to create one, see references/sanity-setup.md)`
+    )
+  else {
+    const types = studioTypes(studio)
+    const missing = [S.documentType, S.categoryType].filter((t) => !types[t])
+    console.log(
+      `studio: ${relative(cfg.project, studio) || '.'} · ${missing.length ? `missing type(s) ${missing.join(', ')}: run \`sanity-schema.mjs\`, then \`npx sanity schemas deploy\` in the Studio` : `has ${S.documentType} and ${S.categoryType}`}`
+    )
+  }
   if (token) {
     try {
       const n = await query(`count(*[_type == $t])`, { t: S.documentType })
@@ -117,6 +135,72 @@ if (cmd === 'status') {
       die('sanity', e.message)
     }
   }
+  process.exit(0)
+}
+
+// ---------- categories ----------
+if (cmd === 'categories') {
+  needProject()
+  const plan = loadPlan(cfg)
+  if (!plan.exists || !plan.rows.length)
+    die('sanity', `no plan rows in ${relative(cfg.project, plan.path)}: run Plan first`)
+  // one category per slug, in the order the plan first uses it
+  const cats = new Map()
+  for (const r of plan.rows) {
+    if (plan.get(r, 'status') === 'to ignore') continue
+    const title = plan.get(r, 'category')
+    const slug = plan.get(r, 'category_slug') || slugify(title)
+    if (title && slug && !cats.has(slug))
+      cats.set(slug, { title, slug, order: (cats.size + 1) * 10 })
+  }
+  if (!cats.size) die('sanity', 'the plan has no categories yet: fill the category column first')
+  const emit = args.includes('--emit')
+  const create = args.includes('--create')
+  if (create && !emit) needToken('categories --create')
+  const groq = `*[_type == "${S.categoryType}"]{_id, title, "slug": slug.current}`
+  let have = null
+  if (token) have = new Set((await query(groq)).map((c) => c.slug))
+  else if (flag(args, '--from')) have = new Set(readDocs(flag(args, '--from')).map((c) => c.slug))
+  const missing = [...cats.values()].filter((c) => !have?.has(c.slug))
+  for (const c of cats.values())
+    console.log(
+      `${have ? (have.has(c.slug) ? '  in Sanity ' : '  missing   ') : '  '}${c.title} (${c.slug})`
+    )
+  if (!have)
+    console.log(
+      `\nno SANITY_API_TOKEN: to see which exist, run this with the Sanity MCP (query_documents, project ${S.projectId}, dataset ${S.dataset}), save the result as JSON and run again with --from <file>:\n\n${groq}`
+    )
+  if (have && !missing.length) {
+    console.log('every category in the plan is in Sanity')
+    process.exit(0)
+  }
+  const docs = missing.map((c) => ({
+    _id: `help-category-${c.slug}`,
+    _type: S.categoryType,
+    title: c.title,
+    slug: { _type: 'slug', current: c.slug },
+    language: cfg.language,
+    order: c.order
+  }))
+  if (emit) {
+    const out = join(cfg.dirs.work, 'sanity', 'categories.json')
+    mkdirSync(join(out, '..'), { recursive: true })
+    writeFileSync(out, JSON.stringify(docs, null, 2) + '\n')
+    console.log(
+      `wrote ${relative(cfg.project, out)} (${docs.length} categor${docs.length === 1 ? 'y' : 'ies'}${have ? '' : ', not checked against Sanity: pass --from to leave out the ones that exist'}): create them with the Sanity MCP (create_documents), then publish_documents on ${docs.map((d) => d._id).join(', ')}. Categories are published so article drafts can reference them; nothing shows on the site until an article in them is published`
+    )
+    process.exit(0)
+  }
+  if (!create) {
+    console.log(
+      `\n${missing.length} to create: \`sanity.mjs categories --create\` (token) or \`--emit\` (Sanity MCP)`
+    )
+    process.exit(0)
+  }
+  await mutate(docs.map((d) => ({ createIfNotExists: d })))
+  console.log(
+    `created ${docs.length} categor${docs.length === 1 ? 'y' : 'ies'} in Sanity (${S.dataset}): ${docs.map((d) => d.slug.current).join(', ')}`
+  )
   process.exit(0)
 }
 
@@ -530,5 +614,5 @@ if (cmd === 'push') {
 
 die(
   'sanity',
-  `usage: sanity.mjs status | pull <slug> | pull --all | push <slug> [--emit] [--publish]`
+  `usage: sanity.mjs status | categories [--create | --emit] | pull <slug> | pull --all | push <slug> [--emit] [--publish]`
 )

@@ -1,6 +1,6 @@
 {
   "name": "self-updating-help-center",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Plan a help center from support tickets, write articles with real redacted screenshots, check them for SEO and AI answers, publish to Sanity or a static site, and find the articles each release makes stale.",
   "author": { "name": "Zentesimal", "url": "https://zentesimal.com" },
   "homepage": "https://github.com/zentesimal/self-updating-help-center-skill",

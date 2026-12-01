@@ -41,7 +41,7 @@ Run `node <skill>/scripts/config.mjs` first. If it finds no config (exit code 4)
 
 Never offer the bundled example (`examples/acme-bookings`) or any other sample as the help center to work on, and never ask "which help center should I write for?": the example is for people trying the skill by hand. A folder with no product in it (this skill's own repo, an empty folder) gets the same question; setup then asks where the product is.
 
-**Setup**: [`references/setup.md`](references/setup.md). One `AskUserQuestion` in plain words (where to learn about the product: this folder, a GitHub repository, a folder on this computer or its public website; where customers' questions come from; what kind of help center: a simple static website, a website that reads from Sanity, or pages for an existing docs site; who reads it), one follow-up only for what wasn't found, then write `help-center.config.json` and the kit (`help-kit/voice.md`), run `node <skill>/scripts/setup.mjs` (the variable names the config needs in `.env`, never values; the `.gitignore` lines for secrets and personal data), show the config in one line, and continue with what the user asked. "Write the next article" on an empty plan runs Plan first (say so in one line). Never ask again unless they say "reset setup" or a needed key is missing.
+**Setup**: [`references/setup.md`](references/setup.md). One `AskUserQuestion` in plain words (where to learn about the product: this folder, a GitHub repository, a folder on this computer or its public website; where customers' questions come from; what kind of help center: a simple static website, a website that reads from Sanity, or pages for an existing docs site; who reads it), one follow-up only for what wasn't found, then write `help-center.config.json` and the kit (`help-kit/voice.md`); with Sanity chosen and none found, set Sanity up first ([`references/sanity-setup.md`](references/sanity-setup.md): the project, a Studio and the help-center schema), run `node <skill>/scripts/setup.mjs` (the variable names the config needs in `.env`, never values; the `.gitignore` lines for secrets and personal data), show the config in one line, and continue with what the user asked. "Write the next article" on an empty plan runs Plan first (say so in one line). Never ask again unless they say "reset setup" or a needed key is missing.
 
 **One article without setup** (only when the user picked it):
 
@@ -72,7 +72,7 @@ For each row (`plan.mjs next` picks the most-asked): run **help-article-draft**,
 With `store: markdown`, publishing sends the files to the target in `publish.target`; with `store: sanity` the target is always Sanity and drafts are already there. Never publish live unless the user asks for that article in this conversation.
 
 - **`site`**: `node <skill>/scripts/build-site.mjs [--drafts] [--open]` builds a static help center in `paths.site` (index with search, categories, articles, FAQ, JSON-LD, sitemap and llms.txt when `site.baseUrl` is set). "Publishing" an article is setting `status: published` in its front matter and rebuilding; deploying the folder is the user's step (any static host). Details: [`references/publish-site.md`](references/publish-site.md).
-- **`sanity`**: `node <skill>/scripts/sanity.mjs push <slug>` saves a **draft** (with `SANITY_API_TOKEN`), or `--emit` writes the document for the Sanity MCP when there's no token. Always `pull` an article that already exists in Sanity before editing it, so Studio edits are kept. Details: [`references/publish-sanity.md`](references/publish-sanity.md).
+- **`sanity`**: a new project needs its categories first (`sanity.mjs categories`, then `--create` once the user confirms the list). `node <skill>/scripts/sanity.mjs push <slug>` saves a **draft** (with `SANITY_API_TOKEN`), or `--emit` writes the document for the Sanity MCP when there's no token. Always `pull` an article that already exists in Sanity before editing it, so Studio edits are kept. Details: [`references/publish-sanity.md`](references/publish-sanity.md).
 - **`markdown`**: the files are the output (Docusaurus, Mintlify, Astro, Next.js, a GitHub wiki…). Nothing to run.
 
 ## 5. Refresh (keep it up to date)
@@ -107,5 +107,6 @@ Run after a release, monthly, or when asked "what's out of date?": [`references/
 | `check-article.mjs`   | the measurable part of the SEO/GEO score                                                        |
 | `capture-screens.mjs` | screenshots from `shots.json`, with login sessions and redaction                                |
 | `build-site.mjs`      | the static help-center site                                                                     |
-| `sanity.mjs`          | `status`, `pull` (`--all`), `push` (draft), `--emit` for the MCP                                |
+| `sanity.mjs`          | `status`, `categories`, `pull` (`--all`), `push` (draft), `--emit` for the MCP                  |
+| `sanity-schema.mjs`   | writes the help-center schema into the Studio, from the config's field names                    |
 | `stale.mjs`           | Refresh: stale articles, old screenshots, uncovered changes                                     |

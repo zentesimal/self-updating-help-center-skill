@@ -1,6 +1,6 @@
 {
   "name": "self-updating-help-center",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "description": "Scripts for the Self-Updating Help Center skills: plan sheet, ticket redaction, refresh, static site, Sanity, screenshots.",
   "license": "MIT",
