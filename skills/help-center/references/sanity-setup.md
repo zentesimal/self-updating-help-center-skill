@@ -70,4 +70,4 @@ Categories are created **published**: an article draft can only reference a publ
 - **On this computer**: `cd studio && npm run dev`, then http://localhost:3333.
 - **Online for the team**: ask for a name, then `cd studio && npx sanity deploy --url <name> -y` → `https://<name>.sanity.studio`. Invite teammates with `npx sanity users invite` or at sanity.io/manage.
 
-The website side (pages, routes, sitemap) stays the user's. If it fetches from the browser, its domain needs a CORS origin: `npx sanity cors add https://<site>`.
+The website side (pages, routes, sitemap) stays the user's. No website yet? [launch-site-skill](https://github.com/zentesimal/launch-site-skill) creates a site, in the person's own Sanity project, with its own Studio that already has the help-center types (that site's `schemaTypes/helpCenter.ts` is this skill's file, so `sanity-schema.mjs` reports it up to date): set `publish.sanity.studio` to `.` and skip step 4.2. If it fetches from the browser, its domain needs a CORS origin: `npx sanity cors add https://<site>`.

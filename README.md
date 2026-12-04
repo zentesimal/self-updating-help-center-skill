@@ -27,6 +27,8 @@ Built and used by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_med
 
    The first time, it asks four questions: where to learn about your product (this folder, a GitHub repository, a folder on your computer or its public website), where your customers' questions come from, what kind of help center you want (a simple static website, a website that reads from Sanity, or pages for your docs site) and who reads it. It saves the answers in `help-center.config.json`, builds the plan, shows you the most-asked jobs, and writes the first article when you say so.
 
+   No website that reads from Sanity yet? [launch-site-skill](https://github.com/zentesimal/launch-site-skill) makes you one (Next.js on your Vercel account, in your own Sanity project) with its own Studio that already has this skill's schema.
+
    In a hurry? Skip setup and ask for one article as a Markdown or HTML file. Without setup it can't see your customers' questions, check the names on your screens or take screenshots, so expect a generic draft.
 
 Try it without your own data: `cd examples/acme-bookings` (an invented booking app with 47 invented tickets and a mock app to screenshot) and ask the same.
