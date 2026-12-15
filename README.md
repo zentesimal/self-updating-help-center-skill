@@ -1,8 +1,10 @@
-# Self-Updating Help Center
+# Self-Updating Help Center: an AI knowledge base writer for Claude Code
 
-**Claude Code skills that plan, write and maintain your product's help center.** They read your support tickets to decide which articles to write first, write each one from your real product with real screenshots, check it for search and AI answers, publish it to Sanity or a static help-center site, and after every release tell you which articles went stale.
+**Open-source Claude Code skills that plan, write and maintain your product's help center (knowledge base).** They read your support tickets to decide which articles to write first, write each one from your real product with real screenshots, check it for search and AI answers, publish it to Sanity or a static help-center site, and after every release tell you which articles went stale.
 
 Built and used by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_medium=oss&utm_campaign=self-updating-help-center-skill) for our own help center. Free and MIT-licensed.
+
+[Quickstart](#quickstart) · [Use cases](#use-cases) · [Alternatives](#how-it-compares-with-document360-gitbook-mintlify-and-intercom) · [FAQ](#faq) · [Requirements](#requirements)
 
 ![A plan sheet built from 47 support tickets, an article with redacted screenshots, and the generated help center with search](docs/preview.png)
 
@@ -50,6 +52,28 @@ Try it without your own data: `cd examples/acme-bookings` (an invented booking a
 - **SEO and GEO check**: a 100-point score for search engines and AI answer engines, with the exact fixes, applied only when you agree.
 - **Publishes where you want**: a static site, Sanity (drafts; publishing is always your call), or Markdown for Docusaurus, Mintlify, Astro or Next.js.
 - **Keeps itself up to date**: each article lists the files it was written from; `stale.mjs` compares them with git history and flags what changed, and finds new features no article covers.
+
+## Use cases
+
+- **Start a help center from support tickets:** export tickets or chats from your helpdesk and get the jobs people ask about most, counted and ranked, then the articles.
+- **Write the articles behind repeated tickets:** each one from your real UI labels and steps, never invented.
+- **Keep docs in step with releases:** after each release it lists the articles a code change made stale and the features no article covers.
+- **Real, redacted screenshots:** taken in your app, with emails and phone numbers blurred and the right control highlighted.
+- **Publish where you already are:** a static help-center site, Sanity, or Markdown for Docusaurus, Mintlify, Astro or Next.js.
+- **Help articles ready for AI answers:** FAQ, JSON-LD and `llms.txt`, with a 100-point SEO/GEO check.
+
+## How it compares with Document360, GitBook, Mintlify and Intercom
+
+| Option                                           | What it is                                                                                                                             | Best when                                                                                                                                               |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Document360](https://document360.com)           | Hosted knowledge base platform; its Eddy AI writing agent turns a prompt, video or audio into an article with screenshots              | You want a full knowledge base platform with editor, search and chatbot                                                                                 |
+| [GitBook](https://www.gitbook.com)               | Hosted docs platform with Git Sync; GitBook Agent flags content that no longer matches the product                                     | You want a hosted docs editor and site with your docs in Git                                                                                            |
+| [Mintlify](https://www.mintlify.com)             | Hosted docs platform on Markdown/MDX in Git; on paid plans an agent proposes doc updates through pull requests                         | Developer docs and API references                                                                                                                       |
+| [Intercom](https://www.intercom.com/help-center) | Help center inside the Intercom helpdesk; its knowledge hub feeds Fin and suggests missing content                                     | You already run support in Intercom                                                                                                                     |
+| BookStack, Outline, Wiki.js                      | Self-hosted open-source wikis                                                                                                          | You want to host and write internal docs yourself                                                                                                       |
+| **This repo**                                    | Claude Code skills that decide what to write from tickets and code, write with real screenshots, check SEO/GEO and flag stale articles | You want the help content written and kept current from your own tickets and code, then published as a static site, in Sanity or in your docs framework |
+
+It writes the content; it doesn't host a help center or answer customers. Its Markdown can go into Mintlify or Docusaurus. Reviewed in December 2026 from each product's own page.
 
 ## The four skills
 
@@ -263,6 +287,23 @@ Every write is a **draft**. Publishing happens only when you ask for a given art
 ### 7. Keeping it up to date
 
 After a release, or monthly, ask "what's out of date?". It runs `repos.mjs sync` (when you have `repos`) and `stale.mjs`: articles whose source files changed, with the commit; screenshots to retake; changes no article covers yet. You decide what to update, and `stale.mjs --mark` records the refresh so the next one starts there. In CI, `node <hc>/scripts/stale.mjs --json` gives the same report as data.
+
+## FAQ
+
+**Which helpdesks does it read?**
+Any helpdesk that exports tickets or chats as CSV, JSON or JSONL, or one connected to Claude as a connector or MCP.
+
+**Is it free?**
+The skills are MIT-licensed and run in Claude Code, which needs a Claude plan. Planning, writing, checking and building the site need no network and no account.
+
+**Does it send my support tickets anywhere?**
+It strips emails, phone numbers, names, long numbers and private links before reading them. The scripts contact only your app, Sanity, your repos and the pages you point them at. No telemetry.
+
+**Can it update the articles I already have?**
+Yes. Existing articles are updated in place; from Sanity, the latest version is pulled first so edits made in Studio are kept.
+
+**Does it host the help center?**
+No. It builds a static site for any host, writes drafts to Sanity, or writes Markdown for your docs framework.
 
 ## License
 
