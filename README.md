@@ -1,5 +1,7 @@
 # Self-Updating Help Center: an AI knowledge base writer for Claude Code
 
+[![skills.sh](https://skills.sh/b/zentesimal/self-updating-help-center-skill)](https://skills.sh/zentesimal/self-updating-help-center-skill)
+
 **Open-source Claude Code skills that plan, write and maintain your product's help center (knowledge base).** They read your support tickets to decide which articles to write first, write each one from your real product with real screenshots, check it for search and AI answers, publish it to Sanity or a static help-center site, and after every release tell you which articles went stale.
 
 Built and used by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_medium=oss&utm_campaign=self-updating-help-center-skill) for our own help center. Free and MIT-licensed.
@@ -15,6 +17,12 @@ Built and used by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_med
    ```
    /plugin marketplace add zentesimal/self-updating-help-center-skill
    /plugin install self-updating-help-center@self-updating-help-center
+   ```
+
+   Or with the [skills CLI](https://skills.sh/docs):
+
+   ```bash
+   npx skills add zentesimal/self-updating-help-center-skill
    ```
 
    Or copy the four folders in `skills/` into your project's `.claude/skills/` (or `~/.claude/skills/` for every project), then `npm install --prefix .claude/skills/help-center`.
